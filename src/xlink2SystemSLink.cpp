@@ -3,6 +3,8 @@
 #include "xlink2/xlink2UserResourceSLink.h"
 
 namespace xlink2 {
+SEAD_SINGLETON_DISPOSER_IMPL(SystemSLink)
+
 SystemSLink::SystemSLink() = default;
 
 SystemSLink::~SystemSLink()

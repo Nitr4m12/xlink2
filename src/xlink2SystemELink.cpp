@@ -4,6 +4,8 @@
 #include "xlink2/xlink2UserResourceELink.h"
 
 namespace xlink2 {
+SEAD_SINGLETON_DISPOSER_IMPL(SystemELink)
+
 UserInstanceELink* SystemELink::createUserInstance(const UserInstance::CreateArg& arg,
                                                    sead::Heap* heap, u32 _i1)
 {
