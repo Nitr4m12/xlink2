@@ -61,20 +61,18 @@ void UserResource::setupRomResourceParam_(sead::Heap* heap)
     System* system {getSystem()};
     ResourceBuffer* resource_buffer {system->getResourceBuffer()};
     ResUserHeader* user_header {resource_buffer->searchResUserHeader(mUser->getUserName())};
-    RomResourceParam* rom_resource_param {};
+    const RomResourceParam* rom_resource_param {};
     if (user_header == nullptr) {
-        getSystem();
-
-        ResUserHeader* dummy_header {ResourceBuffer::getEmptyUserHeader()};
+        ResUserHeader* dummy_header {getSystem()->getResourceBuffer()->getEmptyUserHeader()};
         dummy_header->isSetup = true;
         user_header = dummy_header;
 
-        RomResourceParam* dummy_param {ResourceBuffer::getEmptyRomResourceParam()};
+        RomResourceParam* dummy_param {resource_buffer->getEmptyRomResourceParam()};
         dummy_param->isInitialized = true;
         rom_resource_param = dummy_param;
     }
     else {
-        rom_resource_param = const_cast<RomResourceParam*>(&resource_buffer->getRomResourceParam());
+        rom_resource_param = &resource_buffer->getRomResourceParam();
     }
     setupResourceParam_(mParams[0], user_header, rom_resource_param,
                         resource_buffer->getParamDefineTable(), heap);

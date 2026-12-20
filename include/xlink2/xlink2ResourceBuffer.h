@@ -17,13 +17,13 @@ public:
     ResUserHeader* searchResUserHeader(const char* user_name) const;
     void applyGlobalPropertyDefinition(System* system);
 
-    static RomResourceParam* getEmptyRomResourceParam()
+    RomResourceParam* getEmptyRomResourceParam() const
     {
         static RomResourceParam sDummy;
         return &sDummy;
     }
 
-    static ResUserHeader* getEmptyUserHeader()
+    ResUserHeader* getEmptyUserHeader() const
     {
         static ResUserHeader sDummy;
         return &sDummy;
